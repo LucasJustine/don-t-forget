@@ -1,0 +1,106 @@
+@host = http://localhost:5062
+
+### 1. Créer une note (succès attendu : 201)
+# @name createNote
+POST {{host}}/api/notes
+Content-Type: application/json
+
+{
+  "content": "Acheter du pain",
+  "type": "Text"
+}
+
+### 2. Créer une note de type Link (201)
+POST {{host}}/api/notes
+Content-Type: application/json
+
+{
+  "content": "https://learn.microsoft.com",
+  "type": "Link"
+}
+
+### 3. Lister les notes (200, avec la pagination)
+GET {{host}}/api/notes
+
+### 4. Lister avec des paramètres de pagination (200)
+GET {{host}}/api/notes?page=1&pageSize=2
+
+### 5. Page suivante (200)
+GET {{host}}/api/notes?page=2&pageSize=2
+
+### 6. Lire la note qu'on vient de créer (200)
+GET {{host}}/api/notes/{{createNote.response.body.$.id}}
+
+### 7. Lire une note qui n'existe pas (404)
+GET {{host}}/api/notes/99999
+
+### 8. Modifier une note (204, pas de contenu en retour)
+PUT {{host}}/api/notes/{{createNote.response.body.$.id}}
+Content-Type: application/json
+
+{
+  "content": "Acheter du pain et du lait",
+  "type": "Checklist"
+}
+
+### 9. Modifier une note qui n'existe pas (404)
+PUT {{host}}/api/notes/99999
+Content-Type: application/json
+
+{
+  "content": "test",
+  "type": "Text"
+}
+
+### 10. Supprimer une note (204)
+DELETE {{host}}/api/notes/{{createNote.response.body.$.id}}
+
+### 11. Supprimer une note qui n'existe pas (404)
+DELETE {{host}}/api/notes/99999
+
+### 12. Contenu vide (400, erreur "empty")
+POST {{host}}/api/notes
+Content-Type: application/json
+
+{
+  "content": "",
+  "type": "Text"
+}
+
+### 13. Contenu avec seulement des espaces (400)
+POST {{host}}/api/notes
+Content-Type: application/json
+
+{
+  "content": "     ",
+  "type": "Text"
+}
+
+### 14. Champ "content" absent (400, erreur de validation)
+POST {{host}}/api/notes
+Content-Type: application/json
+
+{
+  "type": "Text"
+}
+
+### 15. Type inconnu (400 : "banane" n'est pas dans l'enum)
+POST {{host}}/api/notes
+Content-Type: application/json
+
+{
+  "content": "test",
+  "type": "banane"
+}
+
+### 16. Type donné en nombre (à tester : accepté ou refusé selon ta configuration JSON)
+POST {{host}}/api/notes
+Content-Type: application/json
+
+{
+  "content": "test",
+  "type": 1
+}
+
+### 17. Paramètres de pagination invalides (selon si tu as ajouté les [Range])
+GET {{host}}/api/notes?page=0&pageSize=100000
