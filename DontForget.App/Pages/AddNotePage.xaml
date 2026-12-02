@@ -1,0 +1,8 @@
+<ContentPage x:Class="DontForget.App.Pages.AddNotePage"
+             xmlns:views="clr-namespace:DontForget.App.Views"
+             Title="Ajouter une note">
+
+    <ScrollView>
+        <views:NoteFormView />
+    </ScrollView>
+</ContentPage>

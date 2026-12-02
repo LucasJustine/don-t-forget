@@ -1,0 +1,41 @@
+<ContentView x:Class="DontForget.App.Views.NoteFormView"
+             xmlns:vm="clr-namespace:DontForget.App.ViewModels"
+             x:DataType="vm:NoteFormViewModel">
+
+    <!-- Formulaire réutilisable : le BindingContext (hérité de la page) doit être un NoteFormViewModel. -->
+    <VerticalStackLayout Padding="20" Spacing="16" MaximumWidthRequest="600">
+
+        <VerticalStackLayout Spacing="6">
+            <Label Text="Contenu" FontAttributes="Bold" />
+            <Editor Text="{Binding Content}"
+                    Placeholder="Écris ta note ou colle un lien…"
+                    AutoSize="TextChanges"
+                    MinimumHeightRequest="140"
+                    MaxLength="10000" />
+            <Label Text="{Binding ContentError}"
+                   IsVisible="{Binding HasContentError}"
+                   TextColor="{StaticResource Magenta}"
+                   FontSize="13" />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="6">
+            <Label Text="Type" FontAttributes="Bold" />
+            <Picker ItemsSource="{Binding Types}"
+                    SelectedItem="{Binding SelectedType}" />
+            <Label Text="{Binding TypeError}"
+                   IsVisible="{Binding HasTypeError}"
+                   TextColor="{StaticResource Magenta}"
+                   FontSize="13" />
+        </VerticalStackLayout>
+
+        <Label Text="{Binding ErrorMessage}"
+               IsVisible="{Binding HasErrorMessage}"
+               TextColor="{StaticResource Magenta}"
+               FontSize="14" />
+
+        <Button Text="{Binding SubmitText}"
+                Command="{Binding SaveCommand}" />
+
+        <ActivityIndicator IsRunning="{Binding IsSaving}" IsVisible="{Binding IsSaving}" />
+    </VerticalStackLayout>
+</ContentView>
