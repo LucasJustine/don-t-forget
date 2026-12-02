@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="DontForget.Api/DontForget.Api.csproj" />
+  <Project Path="DontForget.App/DontForget.App.csproj" />
+  <Project Path="DontForget.Shared/DontForget.Shared.csproj" />
+</Solution>
