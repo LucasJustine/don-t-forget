@@ -1,0 +1,98 @@
+<ContentView x:Class="DontForget.App.Views.NotesView"
+             xmlns:vm="clr-namespace:DontForget.App.ViewModels"
+             xmlns:controls="clr-namespace:DontForget.App.Controls"
+             xmlns:shared="clr-namespace:DontForget.Shared;assembly=DontForget.Shared"
+             x:DataType="vm:NotesViewModel">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- En-tête : message d'erreur + bouton (Windows seulement, pas de geste tactile) -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Padding="20,12,20,4" ColumnSpacing="12">
+            <Label Grid.Column="0"
+                   Text="{Binding ErrorMessage}"
+                   TextColor="{StaticResource Magenta}"
+                   FontSize="14"
+                   VerticalOptions="Center" />
+            <Button Grid.Column="1"
+                    Text="Rafraîchir"
+                    IsVisible="{OnPlatform Default=False, WinUI=True}"
+                    Command="{Binding RefreshCommand}" />
+        </Grid>
+
+        <RefreshView Grid.Row="1"
+                     IsRefreshing="{Binding IsRefreshing}"
+                     Command="{Binding RefreshCommand}">
+            <CollectionView ItemsSource="{Binding Notes}"
+                            RemainingItemsThreshold="3"
+                            RemainingItemsThresholdReachedCommand="{Binding LoadMoreCommand}"
+                            Margin="0,4,0,12">
+
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+                </CollectionView.ItemsLayout>
+
+                <CollectionView.EmptyView>
+                    <Label Text="Aucune note pour le moment."
+                           HorizontalOptions="Center"
+                           Margin="0,60"
+                           FontSize="16"
+                           TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray400}}" />
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="shared:NoteResponse">
+                        <Border Margin="16,0"
+                                Padding="16,14"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 14"
+                                Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}"
+                                Background="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray900}}">
+
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+
+                                <Label Grid.Column="0"
+                                       Text="{Binding Content}"
+                                       FontSize="16"
+                                       LineBreakMode="WordWrap"
+                                       VerticalOptions="Center">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label" Binding="{Binding IsLink}" Value="True">
+                                            <Setter Property="IsVisible" Value="False" />
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                </Label>
+
+                                <controls:LinkLabel Grid.Column="0"
+                                       Text="{Binding Content}"
+                                       ToolTipProperties.Text="{Binding Content}"
+                                       IsVisible="{Binding IsLink}"
+                                       FontSize="16"
+                                       TextDecorations="Underline"
+                                       TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource Secondary}}"
+                                       LineBreakMode="CharacterWrap"
+                                       VerticalOptions="Center">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:NotesViewModel}}, Path=OpenLinkCommand}"
+                                            CommandParameter="{Binding Content}" />
+                                    </Label.GestureRecognizers>
+                                </controls:LinkLabel>
+
+                                <VerticalStackLayout Grid.Column="1" Spacing="8" HorizontalOptions="End">
+
+                                    <Button Text="Modifier"
+                                            FontSize="13"
+                                            HeightRequest="34"
+                                            Padding="14,0"
+                                            HorizontalOptions="End"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:NotesViewModel}}, Path=EditNoteCommand}"
+                                            CommandParameter="{Binding Id}" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentView>

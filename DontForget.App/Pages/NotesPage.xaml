@@ -1,0 +1,6 @@
+<ContentPage x:Class="DontForget.App.Pages.NotesPage"
+             xmlns:views="clr-namespace:DontForget.App.Views"
+             Title="Mes notes">
+
+    <views:NotesView />
+</ContentPage>
