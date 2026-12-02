@@ -1,0 +1,20 @@
+<Shell
+    x:Class="DontForget.App.AppShell"
+    xmlns:pages="clr-namespace:DontForget.App.Pages"
+    FlyoutBehavior="{OnPlatform WinUI=Flyout, Default=Disabled}"
+    Shell.TabBarIsVisible="{OnPlatform WinUI=False, Default=True}"
+    Title="DontForget.App">
+
+    <FlyoutItem FlyoutDisplayOptions="AsMultipleItems">
+        <ShellContent
+            Title="Notes"
+            ContentTemplate="{DataTemplate pages:NotesPage}"
+            Route="NotesPage" />
+
+        <ShellContent
+            Title="Ajouter"
+            ContentTemplate="{DataTemplate pages:AddNotePage}"
+            Route="AddNotePage" />
+    </FlyoutItem>
+
+</Shell>
